@@ -30,15 +30,36 @@ class LoginView extends StatelessWidget {
       child: BlocProvider(
         // create: (context) => AuthCubit(AuthRepo()),
         create: (context) => AuthCubit(context.read<AuthRepo>()),
-       
+
         child: BlocConsumer<AuthCubit, AuthStates>(
           listener: (context, state) {
             if (state is AuthLoadedLoginState) {
               SnackBarMessage(text: 'Login success', context: context);
-              Navigator.pushReplacementNamed(context, AppRoutes.layout);
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.layout,
+                (roure) => false,
+              );
             }
+            // if (state is AuthFailureLoginState) {
+            //   SnackBarMessage(text: state.errMsg.toString(), context: context);
+            // }
             if (state is AuthFailureLoginState) {
-              SnackBarMessage(text: state.errMsg.toString(), context: context);
+              SnackBarMessage(
+                text: 'This email is not registered. Please sign up first.',
+                context: context,
+                backgroundColor: Colors.red,
+              );
+              // ✅ بيظهر رسالة واضحة للـ user
+              // ScaffoldMessenger.of(context).showSnackBar(
+              //   SnackBar(
+              //     content: Text(
+              //       'This email is not registered. Please sign up first.',
+              //     ),
+              //     backgroundColor: Colors.red,
+              //    // behavior: SnackBarBehavior.floating,
+              //   ),
+              // );
             }
           },
           builder: (context, state) {

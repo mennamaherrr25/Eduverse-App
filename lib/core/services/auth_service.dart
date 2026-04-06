@@ -7,6 +7,12 @@ class AuthService {
   static Future init() async {
     await Supabase.initialize(url: url, anonKey: apiKey);
   }
+
+
+   // ✅ بتتحقق لو اليوزر مسجل دخول
+  static bool isLoggedIn() {
+    return Supabase.instance.client.auth.currentUser != null;
+  }
 }
   //   Future signIn({required String email,required String pass}) {
 

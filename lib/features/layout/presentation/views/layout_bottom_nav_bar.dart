@@ -20,64 +20,66 @@ class _LayoutViewState extends State<LayoutView> {
       child: BlocConsumer<LayoutCubit, LayoutStates>(
         listener: (context, state) {},
         builder: (context, state) {
-          return PopScope(
-            canPop: false,
-            onPopInvoked: (didPop) async {
-              if (didPop) return;
-              if (context.read<LayoutCubit>().currentIndex != 0) {
-                // لو مش على الـ Home يروح للـ Home
-                setState(() => context.read<LayoutCubit>().currentIndex = 0);
-              } else {
-                // لو على الـ Home يقفل الـ app
-                SystemNavigator.pop();
-              }
-            },
-            child: Scaffold(
-              body: context
-                  .read<LayoutCubit>()
-                  .views[context.read<LayoutCubit>().currentIndex],
-              bottomNavigationBar: ClipRRect(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(50),
-                  topRight: Radius.circular(50),
+          return
+          // PopScope(
+          //   canPop: false,
+          //   onPopInvoked: (didPop) async {
+          //     if (didPop) return;
+          //     if (context.read<LayoutCubit>().currentIndex != 0) {
+          //       // لو مش على الـ Home يروح للـ Home
+          //       setState(() => context.read<LayoutCubit>().currentIndex = 0);
+          //     } else {
+          //       // لو على الـ Home يقفل الـ app
+          //       SystemNavigator.pop();
+          //     }
+          //   },
+          // child:
+          Scaffold(
+            body: context
+                .read<LayoutCubit>()
+                .views[context.read<LayoutCubit>().currentIndex],
+            bottomNavigationBar: ClipRRect(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(50),
+                topRight: Radius.circular(50),
+              ),
+              child: BottomNavigationBar(
+                elevation: 0,
+                backgroundColor: AppColors.primaryColor,
+                selectedItemColor: Colors.white,
+                unselectedItemColor: Color.fromARGB(255, 173, 173, 173),
+                // const Color.fromARGB(255, 175, 175, 176),
+                selectedIconTheme: IconThemeData(size: 24),
+                unselectedIconTheme: IconThemeData(size: 20),
+                selectedLabelStyle: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
                 ),
-                child: BottomNavigationBar(
-                  elevation: 0,
-                  backgroundColor: AppColors.primaryColor,
-                  selectedItemColor: Colors.white,
-                  unselectedItemColor: Color.fromARGB(255, 173, 173, 173),
-                  // const Color.fromARGB(255, 175, 175, 176),
-                  selectedIconTheme: IconThemeData(size: 24),
-                  unselectedIconTheme: IconThemeData(size: 20),
-                  selectedLabelStyle: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  unselectedLabelStyle: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  currentIndex: context.read<LayoutCubit>().currentIndex,
-                  onTap: (index) {
-                    context.read<LayoutCubit>().changeLayoutNavBarState(index);
-                  },
-                  items: [
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.home),
-                      label: 'Home',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.book),
-                      label: 'My Courses',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.person),
-                      label: 'Profile',
-                    ),
-                  ],
+                unselectedLabelStyle: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
                 ),
+                currentIndex: context.read<LayoutCubit>().currentIndex,
+                onTap: (index) {
+                  context.read<LayoutCubit>().changeLayoutNavBarState(index);
+                },
+                items: [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.book),
+                    label: 'My Courses',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.person),
+                    label: 'Profile',
+                  ),
+                ],
               ),
             ),
+            //  ),
           );
         },
       ),

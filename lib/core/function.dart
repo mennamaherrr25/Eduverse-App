@@ -6,6 +6,7 @@ void SnackBarMessage({
   Color? backgroundColor,
 }) {
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(text), backgroundColor: backgroundColor),
+    SnackBar(content: Text(text), backgroundColor: backgroundColor,
+     behavior: SnackBarBehavior.floating,),
   );
 }
