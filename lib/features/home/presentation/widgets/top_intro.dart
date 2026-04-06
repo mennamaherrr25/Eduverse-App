@@ -4,8 +4,8 @@ import 'package:e_learning_app/features/auth/presentation/widgets/custom_text_fo
 import 'package:flutter/material.dart';
 
 class TopIntro extends StatelessWidget {
-  const TopIntro({super.key});
-
+  const TopIntro({super.key, required this.name});
+  final String name;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -32,7 +32,7 @@ class TopIntro extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Hi, Menna Maher',
+                  'Hi, $name',
                   style: AppTextStyles.s30Bold().copyWith(
                     color: Colors.white,
                     fontSize: 18,

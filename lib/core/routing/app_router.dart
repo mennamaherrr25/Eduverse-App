@@ -2,6 +2,7 @@ import 'package:e_learning_app/core/routing/app_routes.dart';
 import 'package:e_learning_app/features/auth/presentation/views/login_view.dart';
 import 'package:e_learning_app/features/auth/presentation/views/signup_view.dart';
 import 'package:e_learning_app/features/course_details/presentation/views/course_details_view.dart';
+import 'package:e_learning_app/features/course_videos/data/models/video_model.dart';
 import 'package:e_learning_app/features/course_videos/presentation/views/course_videos_view.dart';
 import 'package:e_learning_app/features/home/data/models/course_model.dart';
 import 'package:e_learning_app/features/home/presentation/views/home_view.dart';
@@ -21,13 +22,16 @@ class AppRouter {
       case AppRoutes.layout:
         return MaterialPageRoute(builder: (context) => LayoutView());
       case AppRoutes.courseDetails:
-      ///////
+        ///////
         final courseModel = setting.arguments as CourseModel;
         return MaterialPageRoute(
           builder: (context) => CourseDetailsView(courseModel: courseModel),
         );
-        case AppRoutes.courseVideos:
-        return MaterialPageRoute(builder: (context) => CourseVideosView());
+      // case AppRoutes.courseVideos:
+       
+      //   return MaterialPageRoute(
+      //     builder: (context) => CourseVideosView(),
+      //   );
 
       default:
         return MaterialPageRoute(

@@ -15,3 +15,9 @@ class FailureHomeState extends HomeStates {
   final String errMsg;
   FailureHomeState(this.errMsg);
 }
+
+/////////////////////////////2////////////////
+// class LoadedUserNameState extends HomeStates {
+//   final String name;
+//   LoadedUserNameState(this.name);
+// }

@@ -35,7 +35,8 @@ class AuthRepo {
       return Left(e.toString());
     }
   }
-
+// حفظت الداتا في جدول اليوزرز اللي عملته دي حاجه زيادة عن ال اوث دي مفيدة في حالة لو عايزه اخرن
+//داتا تانيه ال اوث مش بيوفرها زي الافاتار مثلا 
   Future<Either<String, void>> saveUserData({
     required String name,
     required String email,

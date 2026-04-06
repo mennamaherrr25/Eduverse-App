@@ -11,22 +11,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class CourseDetailsView extends StatefulWidget {
+class CourseDetailsView extends StatelessWidget {
   const CourseDetailsView({super.key, required this.courseModel});
   final CourseModel courseModel;
 
-  @override
-  State<CourseDetailsView> createState() => _CourseDetailsViewState();
-}
-
-class _CourseDetailsViewState extends State<CourseDetailsView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
           CourseDetailsCubit(CourseDetailsRepo())..checkEnrollment(
             userId: Supabase.instance.client.auth.currentUser!.id,
-            courseId: widget.courseModel.id,
+            courseId: courseModel.id,
           ),
       child: BlocConsumer<CourseDetailsCubit, CourseDetailsState>(
         listener: (context, state) {
@@ -61,7 +56,7 @@ class _CourseDetailsViewState extends State<CourseDetailsView> {
             body: SingleChildScrollView(
               padding: const EdgeInsets.only(left: 12, right: 12, top: 8),
               physics: const BouncingScrollPhysics(),
-              child: CourseDetailsBody(courseModel: widget.courseModel),
+              child: CourseDetailsBody(courseModel: courseModel),
             ),
             bottomNavigationBar: Padding(
               padding: const EdgeInsets.only(left: 8, bottom: 8, right: 8),
@@ -101,7 +96,7 @@ class _CourseDetailsViewState extends State<CourseDetailsView> {
                       ),
                       onPressed: () {
                         context.read<CourseDetailsCubit>().enrollCourse(
-                          courseId: widget.courseModel.id,
+                          courseId: courseModel.id,
                           userId: Supabase.instance.client.auth.currentUser!.id,
                         );
                       },

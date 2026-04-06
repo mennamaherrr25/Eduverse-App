@@ -54,6 +54,10 @@ class CustomCourseCard extends StatelessWidget {
                 );
               },
               text: 'Show Details',
+              style: AppTextStyles.s14w600().copyWith(
+                color: Colors.white,
+                fontSize: 12,
+              ),
             ),
           ],
         ),
@@ -67,10 +71,12 @@ class SmallCustomButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     required this.text,
+    required this.style,
   });
 
   final void Function()? onPressed;
   final String text;
+  final TextStyle style;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
@@ -78,10 +84,11 @@ class SmallCustomButton extends StatelessWidget {
       onPressed: onPressed,
       child: CustomTextWidget(
         text: text,
-        style: AppTextStyles.s14w600().copyWith(
-          color: Colors.white,
-          fontSize: 12,
-        ),
+        style: style,
+        //   AppTextStyles.s14w600().copyWith(
+        //    color: Colors.white,
+        //  fontSize: 12,
+        // ),
       ),
     );
   }
