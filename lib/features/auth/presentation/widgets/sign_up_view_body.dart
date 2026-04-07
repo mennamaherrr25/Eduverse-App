@@ -201,6 +201,7 @@ class SignUpFields extends StatelessWidget {
           ),
         ),
         CustomTextFormField(
+          isPassword: true,
           controller: passwordController,
           hintText: 'Enter your password',
           prefixIcon: Icon(

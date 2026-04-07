@@ -7,6 +7,6 @@ class CustomTextWidget extends StatelessWidget {
   final TextStyle? style;
   @override
   Widget build(BuildContext context) {
-    return Text(text, style: style);
+    return Text(text, style: style,maxLines: 2,);
   }
 }

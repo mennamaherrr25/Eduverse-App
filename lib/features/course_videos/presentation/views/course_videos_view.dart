@@ -10,8 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CourseVideosView extends StatelessWidget {
-  const CourseVideosView({super.key, required this.courseId});
+  const CourseVideosView({super.key, required this.courseId, required this.courseImage});
   final String courseId;
+  final String courseImage;
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -59,7 +60,7 @@ class CourseVideosView extends StatelessWidget {
                       physics: BouncingScrollPhysics(),
                       itemCount: state.videosList.length,
                       itemBuilder: (BuildContext context, int index) {
-                        return VideoCard(videoModel: state.videosList[index]);
+                        return VideoCard(videoModel: state.videosList[index], image: courseImage,);
                       },
                     );
             }
@@ -72,8 +73,10 @@ class CourseVideosView extends StatelessWidget {
 }
 
 class VideoCard extends StatelessWidget {
-  const VideoCard({super.key, required this.videoModel});
+  const VideoCard({super.key, required this.videoModel, required this.image});
   final VideoModel videoModel;
+  final String image;
+  
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -101,8 +104,8 @@ class VideoCard extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: Image.network(
-                  'https://miro.medium.com/v2/resize:fit:828/format:webp/1*cWklGlA01JspimzBenSUKA.jpeg',
-                  fit: BoxFit.cover,
+                  image,
+                  fit: BoxFit.fill,
                 ),
               ),
             ),

@@ -126,7 +126,7 @@ class CourseDetailsBody extends StatelessWidget {
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height * 0.30,
             courseModel.image,
-            fit: BoxFit.cover,
+            fit: BoxFit.fill,
           ),
         ),
         Padding(

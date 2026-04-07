@@ -26,7 +26,7 @@ class CustomCourseCard extends StatelessWidget {
                 courseModel.image,
                 width: 140,
                 height: 130,
-                fit: BoxFit.cover,
+                fit: BoxFit.fill,
               ),
             ),
             Padding(

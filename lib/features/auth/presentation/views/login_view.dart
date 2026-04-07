@@ -140,6 +140,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               ),
             ),
             CustomTextFormField(
+              isPassword: true,
               controller: passwordController,
               hintText: 'Enter your password',
               prefixIcon: Icon(

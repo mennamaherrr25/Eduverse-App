@@ -76,7 +76,7 @@ class MyCoursesView extends StatelessWidget {
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(16),
                                       child: Image.network(
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.fitHeight,
                                         width: 160,
                                         height: 120,
 
@@ -104,6 +104,9 @@ class MyCoursesView extends StatelessWidget {
                                                       courseId: state
                                                           .coursesList[index]
                                                           .id,
+                                                      courseImage: state
+                                                          .coursesList[index]
+                                                          .image,
                                                     ),
                                               ),
                                             );
